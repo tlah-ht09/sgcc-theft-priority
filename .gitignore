@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 가상환경
+.venv/
+venv/
+
+# 비밀 값
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS / 편집기
+.DS_Store
+.vscode/
+
+# 데이터 — 원본 175MB, GitHub 100MB 한도를 넘음. README 대로 받아서 만든다
+data/raw/
+data/processed/
+data/*.csv
+*.zip
+*.z0[0-9]
+
+# 모델 파일
+*.pkl
+*.joblib

@@ -1,0 +1,9 @@
+# 수업 환경(ai-modeling/requirements.txt)과 같은 버전
+numpy==2.4.6
+pandas==3.0.5
+scikit-learn==1.9.0
+matplotlib==3.11.1
+shap==0.51.0
+# 수업 저장소에 없던 것 → 설치 후 pip freeze 로 버전 고정
+lightgbm
+xgboost
