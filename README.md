@@ -25,7 +25,27 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-이후 스크립트는 번호 순서대로 실행한다. (작성하면서 추가)
+이후 스크립트는 번호 순서대로 실행한다.
+
+```bash
+python 00_unzip.py         # 분할 압축 → data/raw/data.csv
+python 01_look.py          # 크기·정답 비율·결측·극단값 확인
+python 02_split.py         # 60/20/20 분할 → data/train.csv, valid.csv, test.csv (약 40초)
+python 03_explore.py       # 탐색 그래프 2개 → figures/
+python 04_check_prep.py    # 특성 11개 점검 (기준값 Train 만, 누수 확인)
+python 05_baseline.py      # 기준선 2개(아무것도 안 함, 사람 규칙) → scoreboard.csv
+python 06_models.py        # 모델 4개 × 순위 기준 2개 → scoreboard.csv
+python 07_plot_scoreboard.py  # 순위표 막대그래프 → figures/03_scoreboard.png
+python 08_overfit.py       # 과적합 실험: 랜덤 포레스트 깊이별 Train·Valid → figures/04_overfit_rf_depth.png
+python 09_explain.py       # SHAP 특성 중요도 (최종 모델 + 랜덤 포레스트 깊이 6) → figures/05_shap_importance.png
+python 10_confusion.py     # 300곳 방문 혼동행렬 (최종 후보 2개) → figures/06_confusion.png
+python 11_depth_check.py   # 깊이 5·6 으로 제한한 LightGBM·랜덤 포레스트 비교 → depth_check.csv
+python 12_cv.py            # Train 5겹 교차 검증 (최종 후보 4개) → cv_results.csv (약 40초)
+python 13_final_test.py    # 최종 판정: LightGBM 깊이 5, Test 한 번 → test_result.csv, figures/07_test_confusion.png, model.pkl
+python 14_errors.py        # 틀린 사례 (Valid): 놓친 큰 도둑, 먼저 방문한 정상 고객
+```
+
+`02_split.py` 결과는 Train 25,422명(도둑 2,169) / Valid 8,475명(723) / Test 8,475명(723) 이어야 한다.
 
 ## 파일
 
@@ -34,5 +54,7 @@ pip install -r requirements.txt
 | `00_unzip.py` | 분할 압축을 풀어 원본 data.csv 만들기 |
 | `CLAUDE.md` | Claude Code 작업 규칙 |
 | `ai_log.md` | AI 사용 기록 (실행 전 예상 포함) |
+| `prep.py` | 원본 불러오기(날짜 재정렬), train/valid 불러오기, 특성 11개 `add_features`, 결측 채우기·표준화 Pipeline `make_pipe` |
+| `data_card.md` | 데이터 카드 |
 | `scoreboard.csv` | 모델 순위표 |
 | `figures/` | 보고서 그림 |
