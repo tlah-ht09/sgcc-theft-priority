@@ -4,11 +4,9 @@ from lightgbm import LGBMClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import confusion_matrix
 
-from prep import K, add_features, load, make_pipe
+from prep import K, add_features, load, make_pipe, set_korean_font
 
-# 그림의 한글 글꼴 → 맥에 기본으로 들어 있는 AppleGothic
-plt.rcParams['font.family'] = 'AppleGothic'
-plt.rcParams['axes.unicode_minus'] = False
+set_korean_font()                                  # 그림의 한글 글꼴 → 맥·윈도·리눅스 어디서 돌려도 안 깨지게
 
 CANDIDATES = {
     'LightGBM': LGBMClassifier(random_state=42, verbose=-1),

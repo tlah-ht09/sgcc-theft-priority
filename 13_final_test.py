@@ -4,11 +4,9 @@ import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.metrics import confusion_matrix
 
-from prep import ID, K, SRC, Y, add_features, load, make_pipe, score_row
+from prep import ID, K, SRC, Y, add_features, load, make_pipe, score_row, set_korean_font
 
-# 그림의 한글 글꼴 → 맥에 기본으로 들어 있는 AppleGothic
-plt.rcParams['font.family'] = 'AppleGothic'
-plt.rcParams['axes.unicode_minus'] = False
+set_korean_font()                                  # 그림의 한글 글꼴 → 맥·윈도·리눅스 어디서 돌려도 안 깨지게
 
 FINAL = LGBMClassifier(max_depth=5, random_state=42, verbose=-1)   # 4차시에 직접 고른 최종 모델
 

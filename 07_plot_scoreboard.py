@@ -1,11 +1,9 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from prep import K
+from prep import K, set_korean_font
 
-# 그림의 한글 글꼴 → 맥에 기본으로 들어 있는 AppleGothic
-plt.rcParams['font.family'] = 'AppleGothic'
-plt.rcParams['axes.unicode_minus'] = False
+set_korean_font()                                  # 그림의 한글 글꼴 → 맥·윈도·리눅스 어디서 돌려도 안 깨지게
 RED = '#ef4444'
 GOAL = 0.70                                        # 문제 정의에서 정한 목표
 

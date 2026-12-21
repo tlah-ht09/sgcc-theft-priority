@@ -43,6 +43,7 @@ python 11_depth_check.py   # 깊이 5·6 으로 제한한 LightGBM·랜덤 포�
 python 12_cv.py            # Train 5겹 교차 검증 (최종 후보 4개) → cv_results.csv (약 40초)
 python 13_final_test.py    # 최종 판정: LightGBM 깊이 5, Test 한 번 → test_result.csv, figures/07_test_confusion.png, model.pkl
 python 14_errors.py        # 틀린 사례 (Valid): 놓친 큰 도둑, 먼저 방문한 정상 고객
+python 15_redraw_figures.py  # 그림 04~07 을 결과 파일·기록된 숫자로만 다시 그림 (학습·Test 읽기 없음)
 ```
 
 `02_split.py` 결과는 Train 25,422명(도둑 2,169) / Valid 8,475명(723) / Test 8,475명(723) 이어야 한다.

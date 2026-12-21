@@ -108,3 +108,21 @@ def record(row, path='scoreboard.csv'):
     first = ['선수', '순위 기준', f'회수율@{K}', f'상위{K} 중 도둑', f'정밀도@{K}', f'재현율@{K}', f'F1@{K}', 'AUC']
     new = new[[c for c in first if c in new] + [c for c in new if c not in first]]   # 보기 좋은 열 순서
     new.to_csv(path, index=False)
+
+
+# ---------------------------------------------------------------- 그림
+# AppleGothic 은 맥에만 있음 → 리눅스(클라우드)에서 그리면 한글이 네모로 깨졌음
+KOREAN_FONTS = ['AppleGothic', 'Apple SD Gothic Neo', 'Malgun Gothic', 'NanumGothic',
+                'Noto Sans CJK KR', 'Noto Sans CJK JP']   # 앞에서부터 있는 것 하나를 씀
+
+
+def set_korean_font():
+    """설치된 한글 글꼴 중 첫 번째로 그림 글꼴을 맞추고, 그 이름을 돌려줌"""
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+    have = {f.name for f in font_manager.fontManager.ttflist}
+    name = next((f for f in KOREAN_FONTS if f in have), None)
+    assert name, f'한글 글꼴이 없음 → {KOREAN_FONTS} 중 하나를 설치'
+    plt.rcParams['font.family'] = name
+    plt.rcParams['axes.unicode_minus'] = False   # 마이너스 기호가 네모로 깨지는 것 방지
+    return name

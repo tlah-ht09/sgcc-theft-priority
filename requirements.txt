@@ -4,6 +4,6 @@ pandas==3.0.5
 scikit-learn==1.9.0
 matplotlib==3.11.1
 shap==0.51.0
-# 수업 저장소에 없던 것 → 설치 후 pip freeze 로 버전 고정
-lightgbm
-xgboost
+# 수업 저장소에 없던 것 → pip freeze 결과로 버전 고정 (2026-12-21)
+lightgbm==4.7.0
+xgboost==3.2.0
